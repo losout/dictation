@@ -1,0 +1,1 @@
+{"model": "large-v3-turbo", "language": "zh", "ollama_enabled": true, "ollama_model": "qwen3:8b", "vad_enabled": true, "char_delay": 0.01, "silence_threshold": 500, "ptt_key": "keyboard.Key.shift_r"}

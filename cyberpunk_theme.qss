@@ -1,0 +1,325 @@
+/* ============================================================
+   OmniDictate Pro - Cyberpunk Theme
+   Neon + Glassmorphism + Dark Mode
+   ============================================================ */
+
+/* === CSS VARIABLES (via QSS properties) === */
+
+/* === GLOBAL RESET === */
+QWidget {
+    font-family: "Inter", "Segoe UI", sans-serif;
+    color: #E8E8E8;
+    background-color: transparent;
+    selection-background-color: #00F5FF;
+    selection-color: #0A0A0F;
+}
+
+QMainWindow {
+    background-color: #0A0A0F;
+}
+
+/* Force transparent background for labels */
+QLabel {
+    background-color: transparent;
+}
+
+/* === SIDEBAR === */
+QWidget#Sidebar {
+    background-color: rgba(18, 18, 26, 0.95);
+    border-right: 1px solid rgba(0, 245, 255, 0.2);
+}
+
+/* Neon glow line on left edge */
+QWidget#Sidebar::before {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #00F5FF, stop:0.5 #BD00FF, stop:1 #FF00AA);
+}
+
+/* === NAV BUTTONS === */
+QPushButton#NavButton {
+    background-color: transparent;
+    border: none;
+    border-radius: 8px;
+    color: #8B8B9A;
+    text-align: left;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    margin: 4px 12px;
+}
+
+QPushButton#NavButton:hover {
+    background-color: rgba(0, 245, 255, 0.08);
+    color: #00F5FF;
+    border: 1px solid rgba(0, 245, 255, 0.3);
+}
+
+QPushButton#NavButton:checked {
+    background-color: rgba(0, 245, 255, 0.15);
+    color: #00F5FF;
+    border: 1px solid rgba(0, 245, 255, 0.5);
+    font-weight: 600;
+}
+
+/* === CONTENT AREA === */
+QWidget#ContentArea {
+    background-color: #0A0A0F;
+}
+
+/* === PAGE TITLES === */
+QLabel#PageTitle {
+    font-size: 24px;
+    font-weight: 700;
+    color: #00F5FF;
+    padding-bottom: 8px;
+}
+
+QLabel#SectionTitle {
+    font-size: 16px;
+    font-weight: 600;
+    color: #E8E8E8;
+    padding-top: 16px;
+    padding-bottom: 8px;
+}
+
+QLabel#SubText {
+    font-size: 13px;
+    color: #8B8B9A;
+}
+
+/* === GLASS CARDS === */
+QFrame#Card {
+    background-color: rgba(20, 20, 30, 0.7);
+    border: 1px solid rgba(0, 245, 255, 0.15);
+    border-radius: 16px;
+}
+
+QFrame#Card:hover {
+    border: 1px solid rgba(0, 245, 255, 0.4);
+}
+
+/* === HISTORY ITEMS === */
+QFrame#HistoryItem {
+    background-color: rgba(20, 20, 30, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-left: 3px solid #BD00FF;
+    border-radius: 8px;
+}
+
+QFrame#HistoryItem:hover {
+    background-color: rgba(0, 245, 255, 0.05);
+    border: 1px solid rgba(0, 245, 255, 0.3);
+    border-left: 3px solid #00F5FF;
+}
+
+/* === BUTTONS === */
+QPushButton#ActionButton {
+    background-color: rgba(0, 245, 255, 0.1);
+    border: 1px solid rgba(0, 245, 255, 0.3);
+    border-radius: 6px;
+    color: #00F5FF;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+QPushButton#ActionButton:hover {
+    background-color: rgba(0, 245, 255, 0.2);
+    border: 1px solid rgba(0, 245, 255, 0.6);
+}
+
+QPushButton#ActionButton:pressed {
+    background-color: rgba(0, 245, 255, 0.3);
+}
+
+QPushButton#PrimaryButton {
+    background-color: #00F5FF;
+    border: none;
+    border-radius: 8px;
+    color: #0A0A0F;
+    font-weight: 700;
+    padding: 10px 20px;
+}
+
+QPushButton#PrimaryButton:hover {
+    background-color: #33F7FF;
+}
+
+QPushButton#PrimaryButton:pressed {
+    background-color: #00D4DD;
+}
+
+/* === INPUTS === */
+QLineEdit, QTextEdit, QPlainTextEdit {
+    background-color: rgba(10, 10, 15, 0.8);
+    border: 1px solid rgba(0, 245, 255, 0.2);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+    color: #E8E8E8;
+}
+
+QLineEdit:focus, QTextEdit:focus, QPlainTextEdit:focus {
+    border: 1px solid #00F5FF;
+    background-color: rgba(0, 245, 255, 0.05);
+}
+
+QComboBox {
+    background-color: rgba(10, 10, 15, 0.8);
+    border: 1px solid rgba(0, 245, 255, 0.2);
+    border-radius: 8px;
+    padding: 8px 12px;
+    color: #E8E8E8;
+    min-width: 120px;
+}
+
+QComboBox:hover {
+    border: 1px solid rgba(0, 245, 255, 0.5);
+}
+
+QComboBox:focus {
+    border: 1px solid #00F5FF;
+}
+
+QComboBox::drop-down {
+    border: none;
+    width: 24px;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #12121A;
+    border: 1px solid rgba(0, 245, 255, 0.3);
+    selection-background-color: rgba(0, 245, 255, 0.2);
+    selection-color: #00F5FF;
+    color: #E8E8E8;
+    outline: none;
+    padding: 4px;
+}
+
+QComboBox QAbstractItemView::item {
+    padding: 8px 12px;
+    color: #E8E8E8;
+    background-color: transparent;
+}
+
+QComboBox QAbstractItemView::item:hover {
+    background-color: rgba(0, 245, 255, 0.15);
+    color: #00F5FF;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: rgba(0, 245, 255, 0.25);
+    color: #00F5FF;
+}
+
+/* === SCROLLBAR === */
+QScrollBar:vertical {
+    border: none;
+    background: rgba(0, 0, 0, 0.2);
+    width: 8px;
+    margin: 0;
+    border-radius: 4px;
+}
+
+QScrollBar::handle:vertical {
+    background: rgba(0, 245, 255, 0.3);
+    border-radius: 4px;
+    min-height: 30px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: rgba(0, 245, 255, 0.5);
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0;
+}
+
+QScrollBar:horizontal {
+    border: none;
+    background: rgba(0, 0, 0, 0.2);
+    height: 8px;
+    margin: 0;
+    border-radius: 4px;
+}
+
+QScrollBar::handle:horizontal {
+    background: rgba(0, 245, 255, 0.3);
+    border-radius: 4px;
+    min-width: 30px;
+}
+
+/* === TOGGLE SWITCH (Background only, circle in code) === */
+/* Custom painted in Python */
+
+/* === HUD WINDOW === */
+QWidget#HUDWindow {
+    background-color: transparent;
+}
+
+/* === DIALOGS === */
+QDialog {
+    background-color: #12121A;
+    border: 1px solid rgba(0, 245, 255, 0.3);
+    border-radius: 12px;
+}
+
+/* === TOOLTIPS === */
+QToolTip {
+    background-color: #12121A;
+    border: 1px solid #00F5FF;
+    color: #E8E8E8;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+/* === MENU (System Tray) === */
+QMenu {
+    background-color: #12121A;
+    border: 1px solid rgba(0, 245, 255, 0.3);
+    border-radius: 8px;
+    padding: 4px;
+}
+
+QMenu::item {
+    padding: 8px 24px;
+    color: #E8E8E8;
+    border-radius: 4px;
+}
+
+QMenu::item:selected {
+    background-color: rgba(0, 245, 255, 0.15);
+    color: #00F5FF;
+}
+
+QMenu::separator {
+    height: 1px;
+    background: rgba(0, 245, 255, 0.2);
+    margin: 4px 8px;
+}
+
+/* === SCROLL AREA === */
+QScrollArea {
+    border: none;
+    background-color: transparent;
+}
+
+QScrollArea > QWidget > QWidget {
+    background-color: transparent;
+}
+
+/* === PROGRESS BAR (for visualizer fallback) === */
+QProgressBar {
+    background-color: rgba(0, 0, 0, 0.3);
+    border: none;
+    border-radius: 4px;
+    text-align: center;
+    color: transparent;
+}
+
+QProgressBar::chunk {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 #00F5FF, stop:0.5 #BD00FF, stop:1 #FF00AA);
+    border-radius: 4px;
+}

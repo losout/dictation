@@ -7,6 +7,8 @@ import sys
 import os
 import queue
 import re
+import asyncio
+import threading
 
 # Third-party library imports
 import numpy as np
@@ -36,12 +38,14 @@ def get_punctuation_char(punctuation_name):
 class DictationWorker(QObject):
     status_updated = Signal(str)
     transcription_ready = Signal(str)
+    raw_transcription_ready = Signal(str)
     error_occurred = Signal(str)
     audio_level = Signal(float)
 
     def __init__(self, gui_wid, model_size="large-v3", language="en", vad_enabled=True,
                  silence_threshold=500, silence_duration=0.5, char_delay=0.02,
-                 filter_words=None, parent=None):
+                 filter_words=None, parent=None,
+                 ollama_enabled=False, ollama_model="qwen3:8b"):
         super().__init__(parent)
         self.gui_wid = gui_wid
         self.model_size = model_size
@@ -53,8 +57,18 @@ class DictationWorker(QObject):
         self.silence_frames = int(silence_duration * SAMPLE_RATE / CHUNK_SIZE)
         self.char_delay = char_delay
         self.filter_words = set(word.lower().strip() for word in filter_words) if filter_words else set()
+
+        # Initialize Processors
+        from ollama_processor import OllamaProcessor
+        from vocabulary_manager import VocabularyManager
         
-        print(f"Worker Init: Filter Words={len(self.filter_words)}")
+        self.ollama_enabled = ollama_enabled
+        self.ollama_model = ollama_model
+        
+        self.vocab_manager = VocabularyManager()
+        self.ollama_processor = OllamaProcessor(model=self.ollama_model) if self.ollama_enabled else None
+        
+        print(f"Worker Init: Filter Words={len(self.filter_words)}, Ollama={self.ollama_enabled}")
 
         self.model = None
         self.audio_stream = None
@@ -262,7 +276,24 @@ class DictationWorker(QObject):
              if self._is_running and not self.recording and not self._ptt_active: self.status_updated.emit("Listening...")
         end_time = time.time()
 
-        processed_text = transcribed_text.strip()
+        # Emit raw transcription before any post-processing
+        raw_text = transcribed_text.strip()
+        if raw_text:
+            self.raw_transcription_ready.emit(raw_text)
+        processed_text = raw_text
+        
+        # --- PHASE 1: Local Vocabulary Correction ---
+        if self.vocab_manager:
+            processed_text = self.vocab_manager.apply_corrections(processed_text)
+
+        # --- PHASE 2: AI Post-Processing ---
+        if self.ollama_enabled and self.ollama_processor:
+             # Heuristic: only use AI for longer phrases to avoid latency on short commands
+             # (e.g. > 5 chars)
+            if len(processed_text) > 5:
+                print(f"Sending to Ollama ({self.ollama_model})...")
+                processed_text = self.ollama_processor.process(processed_text)
+
         if processed_text.lower() in self.filter_words: print(f"Filtered out phrase: '{processed_text}'"); return
 
         if processed_text:

@@ -1,0 +1,166 @@
+
+/* OmniDictate SaaS Light Theme */
+
+QWidget {
+    font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+    color: #333333;
+    background-color: #FFFFFF;
+}
+
+/* --- SIDEBAR --- */
+QWidget#Sidebar {
+    background-color: #F7F8FA; /* Very light gray */
+    border-right: 1px solid #E5E7EB;
+}
+
+QPushButton#NavButton {
+    background-color: transparent;
+    border: none;
+    border-radius: 8px;
+    color: #666;
+    text-align: left;
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: 500;
+    margin: 4px 12px;
+}
+
+QPushButton#NavButton:hover {
+    background-color: #EEEEEE;
+    color: #333;
+}
+
+QPushButton#NavButton:checked {
+    background-color: #E5E7EB; /* Selected gray */
+    color: #000;
+    font-weight: bold;
+}
+
+/* --- MAIN CONTENT --- */
+QWidget#ContentArea {
+    background-color: #FFFFFF;
+}
+
+QLabel#PageTitle {
+    font-size: 24px;
+    font-weight: bold;
+    color: #111;
+    margin-bottom: 20px;
+}
+
+QLabel#SectionTitle {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+QLabel#SubText {
+    font-size: 13px;
+    color: #888;
+}
+
+/* --- CARDS & PANELS --- */
+QFrame#Card {
+    background-color: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+}
+/* Note: Shadows are handled in code via QGraphicsDropShadowEffect usually, 
+   but borders give crisp definition without it */
+
+QFrame#HistoryItem {
+    background-color: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+}
+QFrame#HistoryItem:hover {
+    border-color: #D1D5DB;
+    background-color: #F9FAFB;
+}
+
+/* --- BUTTONS --- */
+QPushButton#ActionButton {
+    background-color: #FFFFFF;
+    border: 1px solid #D1D5DB;
+    border-radius: 6px;
+    color: #374151;
+    padding: 6px 12px;
+    font-size: 13px;
+}
+QPushButton#ActionButton:hover {
+    background-color: #F3F4F6;
+    border-color: #9CA3AF;
+}
+
+QPushButton#PrimaryButton {
+    background-color: #FFC107; /* Amber/Yellow brand color from screenshot */
+    border: none;
+    border-radius: 6px;
+    color: #000;
+    font-weight: bold;
+    padding: 8px 16px;
+}
+QPushButton#PrimaryButton:hover {
+    background-color: #FFCA28;
+}
+
+/* --- INPUTS --- */
+QLineEdit, QTextEdit, QPlainTextEdit {
+    background-color: #F9FAFB;
+    border: 1px solid #E5E7EB;
+    border-radius: 6px;
+    padding: 8px;
+    font-size: 14px;
+    color: #333;
+}
+QLineEdit:focus, QTextEdit:focus {
+    border-color: #FFC107; /* Focus brand color */
+    background-color: #FFF;
+}
+
+QComboBox {
+    background-color: #F9FAFB;
+    border: 1px solid #E5E7EB;
+    border-radius: 6px;
+    padding: 6px 10px;
+    color: #333;
+}
+QComboBox::drop-down { border: none; }
+QComboBox QAbstractItemView {
+    background-color: #FFF;
+    selection-background-color: #F3F4F6;
+    selection-color: #000;
+    border: 1px solid #E5E7EB;
+}
+
+/* --- SCROLLBAR --- */
+QScrollBar:vertical {
+    border: none;
+    background: transparent;
+    width: 8px;
+    margin: 0;
+}
+QScrollBar::handle:vertical {
+    background: #D1D5DB;
+    border-radius: 4px;
+    min-height: 20px;
+}
+QScrollBar::handle:vertical:hover { background: #9CA3AF; }
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
+
+/* --- SWITCH (QCheckBox styling to look like switch) --- */
+QCheckBox::indicator {
+    width: 40px;
+    height: 20px;
+}
+/* We will likely implement a custom Switch widget in python for better look, 
+   but fallbacks here */
+
+/* --- HUD --- */
+QWidget#HUDWindow {
+    background-color: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 45px; /* Capsule */
+}

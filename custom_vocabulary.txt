@@ -1,0 +1,84 @@
+# Custom Vocabulary for Speech Recognition Correction
+# Format: wrong_text -> correct_text
+# One mapping per line, use -> as separator
+# Lines starting with # are comments
+
+# AI Tools & Models
+Cloud3.5 -> Claude 3.5
+Cloud 3.5 -> Claude 3.5
+Cloud -> Claude
+Chess GPT -> ChatGPT
+GBT -> GPT
+GPT4O -> GPT-4o
+Gemini 1.5 Pro -> Gemini 1.5 Pro
+
+# Cloud Services
+Cloud for -> Cloudflare
+Fire base -> Firebase
+Fire crawl -> Firecrawl
+FireCrawl -> Firecrawl
+Crawl for AI -> Crawl4AI
+Century -> Sentry
+
+# Programming Languages & Frameworks
+Panthon -> Python
+盘桑 -> Python
+盘方 -> Python
+Fast API -> FastAPI
+AktisWeb -> Actix-web
+DijungleDRF -> Django DRF
+View3 -> Vue 3
+View框架 -> Vue框架
+View 3 -> Vue 3
+Savolite -> Svelte
+Solid.js -> SolidJS
+Signos -> Signals
+Compensation API -> Composition API
+Pie Torch -> PyTorch
+PineTorch -> PyTorch
+Pine Torch -> PyTorch
+V框架 -> Vue框架
+
+# Databases
+PostGroundCQ -> PostgreSQL
+CrokerageDB -> CockroachDB
+
+# DevOps & Tools
+DiveOps -> DevOps
+npm run linked -> npm run lint
+CI CD Pipeline -> CI/CD Pipeline
+GitHub Actions -> GitHub Actions
+
+# Chinese Homophones - Common
+逗好 -> 逗号
+句好 -> 句号
+感叹好 -> 感叹号
+问好 -> 问号
+同意签问 -> 通义千问
+通议签问 -> 通义千问
+冲写 -> 重写
+复显 -> 复现
+下滑线 -> 下划线
+架构与选行 -> 架构与选型
+响音式 -> 响应式
+虚拟Dome -> 虚拟DOM
+
+# English Phrases & Misc
+The quick brown foe -> The quick brown fox
+Intersection Observer -> IntersectionObserver
+IOS -> iOS
+
+# Simplified/Traditional
+
+# Simplified/Traditional
+開會 -> 开会
+結束 -> 结束
+後台 -> 后台
+
+# Commands
+gengen -> --
+savegen -> --save
+save, dive -> --save-dev
+save dive -> --save-dev
+get commit -> git commit
+Eli -> 依赖
